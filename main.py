@@ -1,16 +1,25 @@
-import pygame
-from sys import exit
+import pygame, sys
+# from settings import *
 
-pygame.init()
-pygame.display.set_caption('My Game')
-screen = pygame.display.set_mode((1280,720))
-clock = pygame.time.Clock()
+class Game:
+    def __init__(self):
 
-while True:
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            pygame.quit()
-            exit()
+        pygame.init()
+        self.screen = pygame.display.set_mode((WIDTH,HEIGHT))
+        pygame.display.set_caption('Pixel Game')
+        self.clock = pygame.time.Clock()
 
-    pygame.display.update()
-    clock.tick(60)
+    def run(self):
+        while True:
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    pygame.quit()
+                    sys.exit()
+
+            self.screen.fill('black')
+            pygame.display.update()
+            self.clock.tick(FPS)
+
+if __name__ == '__main__':
+    game = Game()
+    game.run()
