@@ -1,5 +1,5 @@
 import pygame
-from settings import *
+from settings import WORLD_MAP, TILESIZE
 from tile import Tile
 from player import Player
 
